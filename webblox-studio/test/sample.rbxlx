@@ -1,0 +1,19 @@
+<roblox version="4"><Item class="Workspace" referent="RBX0"><Properties><string name="Name">Workspace</string><float name="Gravity">196.2</float></Properties>
+<Item class="Part" referent="RBX1"><Properties><string name="Name">Floor</string><bool name="Anchored">true</bool><Vector3 name="size"><X>200</X><Y>2</Y><Z>200</Z></Vector3><CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4285234944</Color3uint8></Properties></Item>
+<Item class="SpawnLocation" referent="RBX2"><Properties><string name="Name">Spawn</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>2</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame></Properties></Item>
+<Item class="Part" referent="RBX3"><Properties><string name="Name">Pad</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>5</X><Y>2</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame></Properties>
+<Item class="Script" referent="RBX4"><Properties><string name="Name">S</string><ProtectedString name="Source"><![CDATA[
+print("server hello")
+local re = Instance.new("RemoteEvent", game.ReplicatedStorage); re.Name="Ping"
+re.OnServerEvent:Connect(function(p,m) print("server got", m) end)
+script.Parent.Touched:Connect(function(h) print("touched", h.Name) end)
+task.wait(0.5) print("after wait")
+while true do task.wait(1) end
+]]></ProtectedString></Properties></Item></Item>
+</Item>
+<Item class="StarterPlayer" referent="RBX5"><Properties><string name="Name">StarterPlayer</string></Properties>
+<Item class="StarterPlayerScripts" referent="RBX6"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
+<Item class="LocalScript" referent="RBX7"><Properties><string name="Name">L</string><ProtectedString name="Source">print("client hello", game.Players.LocalPlayer.Name)
+local re = game.ReplicatedStorage:WaitForChild("Ping") re:FireServer("hi")
+while true do task.wait(1) end</ProtectedString></Properties></Item></Item></Item>
+</roblox>

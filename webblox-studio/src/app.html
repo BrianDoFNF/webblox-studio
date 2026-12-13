@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WebBlox Studio</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="app">
+ <section id="home" class="view">
+  <header class="top"><div class="logo"><span class="cube"></span>WEBBLOX<b>STUDIO</b></div><nav><a href="#docs" data-jump="docs">Documentação</a><a href="#compat" data-jump="compat">Compatibilidade</a><a href="#about" data-jump="about">Sobre</a></nav></header>
+  <main>
+   <div class="hero">
+    <h1>WEBBLOX STUDIO</h1>
+    <p class="sub">Test your Roblox games directly in your browser.</p>
+    <button id="btnImport" class="primary" type="button">[ IMPORTAR PROJETO ]</button>
+    <input id="file" type="file" accept=".rbxlx,.rbxl" hidden>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Arraste seu arquivo .rbxlx aqui"><div class="dz-ico">⬇</div><div class="dz-t">Arraste seu arquivo .rbxlx aqui</div><div class="dz-s">ou toque para escolher · .rbxlx (XML) e .rbxl (binário, experimental)</div></div>
+    <div id="progress" class="progress" hidden><div class="pl"><span id="pPhase">…</span><span id="pPct"></span></div><div class="bar"><i id="pBar"></i></div><div id="pInfo" class="pi"></div></div>
+    <div id="importErr" class="err" role="alert" hidden></div>
+   </div>
+   <div class="grid">
+    <section class="card" id="recent"><h2>Projetos recentes</h2><p class="muted small">Somente metadados ficam no navegador (nome, tamanho, resumo). O arquivo precisa ser selecionado de novo para jogar.</p><ul id="recentList" class="rlist"></ul><button id="clearRecent" class="ghost" type="button" hidden>Limpar histórico</button></section>
+    <section class="card" id="compat"><h2>Compatibilidade</h2><p class="muted small">Gerada em tempo real a partir das classes e APIs realmente registradas neste build.</p><div id="compatBody"></div></section>
+    <section class="card" id="docs"><h2>Documentação</h2><div id="docsBody"></div></section>
+    <section class="card" id="about"><h2>Sobre o projeto</h2><div id="aboutBody"></div></section>
+   </div>
+  </main>
+ </section>
+
+ <section id="report" class="view" hidden>
+  <header class="top"><div class="logo"><span class="cube"></span>WEBBLOX<b>STUDIO</b></div><div class="row"><button id="repBack" class="ghost" type="button">← Voltar</button><button id="repPlay" class="primary sm" type="button">CARREGAR E JOGAR ▶</button></div></header>
+  <main id="repBody"></main>
+ </section>
+
+ <section id="studio" class="view" hidden>
+  <header class="bar2">
+   <button id="stBack" class="ghost" type="button" title="Fechar projeto">✕</button>
+   <div class="pname" id="pname"></div>
+   <div class="tools">
+    <button id="bPlay" class="ok" type="button">▶ Play</button><button id="bStop" type="button">■ Stop</button><button id="bRestart" type="button">↻ Restart</button>
+   </div>
+   <div class="tools right">
+    <span id="fps" class="chip" title="Quadros por segundo">– FPS</span>
+    <label class="sel">Gráficos <select id="qual"><option value="auto">Automática</option><option value="low">Baixa</option><option value="medium">Média</option><option value="high">Alta</option></select></label>
+    <label class="sel">Resolução <input id="res" type="range" min="40" max="100" step="5" value="100"><span id="resV">100%</span></label>
+    <button id="bCompat" type="button">Compat.</button><button id="bCtl" type="button">Controles</button><button id="bCons" type="button">Console <b id="errN" class="badge" hidden>0</b></button><button id="bFull" type="button">⛶</button>
+   </div>
+  </header>
+  <div id="stage"><canvas id="cv" tabindex="0"></canvas><div id="gui"></div><div id="hud" class="hud"></div>
+   <aside id="side" class="side" hidden></aside>
+  </div>
+  <div id="console" class="console" hidden><div class="ch"><b>Console</b><span class="grow"></span><label><input type="checkbox" id="cfP" checked> print</label><label><input type="checkbox" id="cfW" checked> aviso</label><label><input type="checkbox" id="cfE" checked> erro</label><button id="cClear" class="ghost" type="button">Limpar</button></div><div id="clog" class="clog" role="log"></div></div>
+ </section>
+</div>
+<script type="text/plain" id="importer-src">/*IMPORTER*/</script>
+<script>/*JS*/</script>
+</body>
+</html>
